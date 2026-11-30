@@ -21,7 +21,7 @@
   },
   {
     "ParameterKey": "SSHAllowedCidr",
-    "ParameterValue": "68.0.176.59/32"
+    "ParameterValue": "198.51.100.10/32"
   },
   {
     "ParameterKey": "EnableHttpHealthCheck",

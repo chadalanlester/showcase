@@ -1,0 +1,18 @@
+# direnv settings for Project 11 (IBM Cloud). Copy to .envrc (gitignored)
+# and replace the placeholder values with your own.
+export PROJECT_ROOT="$PWD"
+export IBM_REGION="us-south"
+export IBM_RG="Default"
+export ICR_REGION="us"
+export ICR_REGISTRY="us.icr.io"
+export ICR_NAMESPACE="your-icr-namespace"
+export CE_PROJECT="your-code-engine-project"
+export COS_NAME="your-cos-instance"
+export COS_BUCKET="your-cos-bucket"
+export LOGDNA_NAME="your-log-analysis-instance"
+export SYSDIG_NAME="your-monitoring-instance"
+export SECRETSMGR_NAME="your-secrets-manager-instance"
+export TF_BACKEND_BUCKET="your-terraform-state-bucket"
+export APP_IMAGE="${ICR_REGISTRY}/${ICR_NAMESPACE}/transaction-api:dev"
+export GITHUB_REPO_ROOT="$PWD"
+export PROJECT_DIR="$PWD/Project-11-IBMCloud-SRE"

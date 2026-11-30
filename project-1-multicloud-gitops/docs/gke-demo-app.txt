@@ -1,0 +1,5 @@
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                        SELECTOR
+deployment.apps/hello   2/2     2            2           2m37s   hello        nginxdemos/hello:plain-text   app=hello
+
+NAME            TYPE           CLUSTER-IP      EXTERNAL-IP    PORT(S)        AGE     SELECTOR
+service/hello   LoadBalancer   <PUBLIC_IP>   <PUBLIC_IP>   80:30659/TCP   2m37s   app=hello

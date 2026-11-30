@@ -8,8 +8,6 @@ Companies collect large volumes of unstructured customer feedback through multip
 
 This project demonstrates how to automatically **ingest, analyze, and triage** feedback using **AWS AI services** and **serverless infrastructure** — all within **AWS Free Tier**.
 
-Employers will recognize this as a production-grade, resume-ready design that balances **business impact** with **technical depth**.
-
 ### High-Level Architecture
 
 ```mermaid

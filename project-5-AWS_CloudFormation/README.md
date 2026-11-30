@@ -2,27 +2,29 @@
 Free-tier SRE/DevSecOps showcase using CloudFormation, Lambda, EC2, CloudWatch, EventBridge, and SNS.
 
 ## Deploy
+
+```bash
 REGION=us-east-1
 STACK_NAME=project-5-AWS_CloudFormation
 aws cloudformation deploy \
   --template-file cfn/main.yaml \
-  --stack-name $STACK_NAME \
+  --stack-name "$STACK_NAME" \
   --parameter-overrides file://cfn/parameters.example.json \
   --capabilities CAPABILITY_NAMED_IAM \
-  --region $REGION
+  --region "$REGION"
+```
 
-## Teardown
-aws cloudformation delete-stack --stack-name project-5-AWS_CloudFormation --region us-east-1
+## Verification
 
-## Verification evidence
+The stack was deployed and checked with the commands below. Their output was not captured. Account, instance and IP identifiers are redacted.
 
 - Stack: `project-5-AWS-CloudFormation` in `us-east-1`
-- Instance: `i-05612049e6e8b84db`, Public IP: `35.173.36.148`
-- SNS Topic: `arn:aws:sns:us-east-1:565092613177:project-5-AWS_CloudFormation-alerts`
+- Instance: `<INSTANCE_ID>`, Public IP: `<PUBLIC_IP>`
+- SNS Topic: `arn:aws:sns:us-east-1:<AWS_ACCOUNT_ID>:project-5-AWS_CloudFormation-alerts`
 
 ### Health
 ```bash
-curl -I http://35.173.36.148/
+curl -I http://<PUBLIC_IP>/
 ```
 
 ### Lambda on-demand check
@@ -38,7 +40,7 @@ aws cloudformation list-stack-resources --stack-name project-5-AWS-CloudFormatio
 
 ### SNS test
 ```bash
-aws sns publish --region us-east-1 --topic-arn arn:aws:sns:us-east-1:565092613177:project-5-AWS_CloudFormation-alerts --subject "SNS test" --message "OK"
+aws sns publish --region us-east-1 --topic-arn arn:aws:sns:us-east-1:<AWS_ACCOUNT_ID>:project-5-AWS_CloudFormation-alerts --subject "SNS test" --message "OK"
 ```
 
 ## Teardown & hygiene
