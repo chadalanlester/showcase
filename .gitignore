@@ -4,11 +4,14 @@
 .terraform/
 terraform.tfvars
 .terraform.lock.hcl
+*.tfplan
+tfplan
 
 # Helm cache
 .helm/
 
 # Local / sensitive env
+.envrc
 .env
 .env.*
 *.pem
@@ -31,6 +34,7 @@ kubeconfig-*
 *.log
 *.tmp
 *.bak
+*.bak.*
 *~
 *#
 ~$*

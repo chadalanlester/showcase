@@ -1,10 +1,10 @@
 # GCP AI-Powered Kubernetes Observability
 
-**Project Status**: Active | **Cost Profile**: Free-Tier Compliant | **Platform**: GKE Autopilot
+**Project Status**: Lab | **Cost Profile**: Free-Tier Compliant | **Platform**: GKE Autopilot
 
 ## Overview
 
-Production-ready observability stack on Google Cloud demonstrating modern SRE practices with AI-assisted operations. This project showcases comprehensive monitoring, intelligent troubleshooting, and predictive capacity planning while maintaining strict free-tier cost controls.
+An observability stack on Google Cloud demonstrating modern SRE practices with AI-assisted operations. This project showcases comprehensive monitoring, intelligent troubleshooting, and predictive capacity planning while maintaining strict free-tier cost controls.
 
 ### Architecture Components
 - **GKE Autopilot cluster** with optimized resource allocation
@@ -156,8 +156,9 @@ bash ../scripts/port-forward-grafana.sh
 # Test Prometheus metrics collection
 curl -s http://localhost:9090/api/v1/query?query=up | jq '.data.result'
 
-# Verify Grafana datasource
-curl -u admin:admin http://localhost:3000/api/datasources
+# Verify the Grafana datasource (curl prompts for the admin password,
+# which is in the chart's admin Secret)
+curl -s --user admin http://localhost:3000/api/datasources
 ```
 
 ### Phase 4: AI-Powered Insights (Optional)
@@ -242,7 +243,10 @@ kubectl get k8sgpt -o yaml | grep -A 10 status
 
 ## Evidence & Validation
 
-### Captured Artifacts
+### Capturing evidence
+
+A run writes its artifacts to these paths. None are committed to this repository.
+
 - **Cluster State**: `artifacts/cluster-info.yaml`
 - **Prometheus Targets**: `artifacts/prometheus-targets.json`
 - **Grafana Dashboards**: `screenshots/grafana-*.png`
@@ -275,7 +279,6 @@ git push origin feature/gcp-observability-update
 ### Continuous Integration
 - **Pre-commit hooks**: yamllint, terraform fmt, kubernetes manifest validation
 - **CI Pipeline**: Terraform plan validation, security scanning (tfsec, trivy)
-- **Evidence Collection**: Automated artifact generation and screenshot capture
 
 ---
 
@@ -372,4 +375,4 @@ This project provides concrete discussion points for SRE interviews:
 4. **Automation Philosophy**: When and how to implement self-healing systems
 5. **Multi-cloud Expertise**: Translating patterns across GCP, AWS, and Azure
 
-**All configurations, scripts, and evidence artifacts are included in this repository for hands-on demonstration during technical discussions.**
+**All configurations and scripts are in this repository. Captured evidence from a run is not.**

@@ -156,8 +156,9 @@ bash ../scripts/port-forward-grafana.sh
 # Test Prometheus metrics collection
 curl -s http://localhost:9090/api/v1/query?query=up | jq '.data.result'
 
-# Verify Grafana datasource
-curl -u admin:admin http://localhost:3000/api/datasources
+# Verify the Grafana datasource (curl prompts for the admin password,
+# which is in the chart's admin Secret)
+curl -s --user admin http://localhost:3000/api/datasources
 ```
 
 ### Phase 4: AI-Powered Insights (Optional)

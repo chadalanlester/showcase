@@ -86,7 +86,7 @@ resource "aws_eks_cluster" "this" {
 variable "principal_arn" {
   type = string
   # example:
-  # default = "arn:aws:iam::887859330293:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_77ba575cef335dac"
+  # default = "arn:aws:iam::<AWS_ACCOUNT_ID>:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_77ba575cef335dac"
 }
 
 resource "aws_eks_access_entry" "admin_sso" {
